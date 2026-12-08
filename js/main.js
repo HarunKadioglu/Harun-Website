@@ -108,11 +108,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
-    // Initialize gallery if on gallery page
-    if (document.querySelector('.gallery-item')) {
-        initGallery();
-    }
-
     // Certificate Modal Handler
     const initCertificates = () => {
         const certificateItems = document.querySelectorAll('.certificate-item');
@@ -187,7 +182,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 btn.addEventListener('click', function() {
                     list.classList.toggle('collapsed');
-                    btn.textContent = list.classList.contains('collapsed') ? 'More' : 'Less';
+                    const isCollapsed = list.classList.contains('collapsed');
+                    btn.textContent = document.documentElement.lang === 'tr'
+                        ? (isCollapsed ? 'Daha fazla' : 'Daha az')
+                        : (isCollapsed ? 'More' : 'Less');
                 });
             }
         });
@@ -224,7 +222,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize All Functions
     const init = () => {
-        initGallery();
         initCertificates();
         if (document.querySelector('.gallery-item')) {
             initGallery();

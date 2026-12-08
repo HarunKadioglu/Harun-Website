@@ -59,6 +59,64 @@ body {
   color: #204d6f;
 }
 
+.language-toggle,
+.language-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.language-menu {
+  --bs-dropdown-min-width: 0;
+}
+
+.language-flag {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.language-flag-en {
+  background:
+    linear-gradient(#c8102e, #c8102e) center / 100% 3px no-repeat,
+    linear-gradient(#c8102e, #c8102e) center / 4px 100% no-repeat,
+    linear-gradient(#fff, #fff) center / 100% 6px no-repeat,
+    linear-gradient(#fff, #fff) center / 7px 100% no-repeat,
+    linear-gradient(34deg, transparent 44%, #fff 44% 48%, #c8102e 48% 52%, #fff 52% 56%, transparent 56%),
+    linear-gradient(-34deg, transparent 44%, #fff 44% 48%, #c8102e 48% 52%, #fff 52% 56%, transparent 56%),
+    #012169;
+}
+
+.language-flag-tr {
+  background: #e30a17;
+}
+
+.language-flag-tr::before {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 50%, #e30a17 54%, #fff 56%);
+  content: "";
+}
+
+.language-flag-tr::after {
+  position: absolute;
+  top: 5px;
+  left: 12px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  clip-path: polygon(0 50%, 36% 38%, 36% 2%, 59% 31%, 96% 19%, 74% 50%, 96% 81%, 59% 69%, 36% 98%, 36% 62%);
+  content: "";
+}
+
 /* Hero Section */
 .hero-section {
     padding: 40px 0 20px; /* Header'ın altında düzgün görünmesi için üst padding arttırıldı */
